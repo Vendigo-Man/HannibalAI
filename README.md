@@ -9,27 +9,21 @@ A Minecraft Forge mod for Minecraft 1.20.1, inspired by NBC's *Hannibal*.
 - Java: 17
 - GeckoLib: 4.8.6
 - Mod ID: `hannibalai`
-- Mod version: `0.2.1`
+- Mod version: `0.2.2`
 - Main package: `com.vendigoman.hannibalai`
 
 ## Current status
 
-**Stage 3 — revised custom GeckoLib model and animations (0.2.1).**
+**Stage 3 — reference-skin-inspired model revision.**
 
-The current test implementation includes:
-- Registered peaceful Hannibal entity (`hannibalai:hannibal`).
-- Spawn egg in the vanilla Spawn Eggs creative tab.
-- A custom blocky humanoid model with centered legs and aligned shoes, dark hair, face details, formal charcoal suit, white shirt, and burgundy tie.
-- Corrected UV assignments for the shirt, lapels, cuffs, tie, and buttons.
-- An opaque, revised 128x128 texture atlas to avoid transparent or mismatched material patches.
-- A 128x128 pixel-art texture atlas.
-- GeckoLib head tracking so Hannibal can look toward nearby players.
-- Idle breathing and arm movement.
-- A walking cycle with coordinated arms and legs.
-- Basic wandering, looking around, and a greeting when interacted with.
-- English and Russian display names.
+This release revises Hannibal's proportions toward the supplied Minecraft skin:
+- Symmetrical classic player proportions: 8x8 head, 8x12 torso, 4x12 arms and legs.
+- Warm pale face, chestnut side-swept hair, and large burgundy-dark eyes.
+- Midnight-navy suit, ivory collar and cuffs, burgundy tie, and a red lapel flower.
+- Standard 64x64 UV atlas layout.
+- GeckoLib idle breathing and a restrained walking cycle.
 
-This is the first custom model pass. The final higher-detail face, refined clothing geometry, facial expressions, sitting, reading, and Wendigo model/animations are planned for later stages.
+The model remains a first custom pass. Fine facial details, richer hair silhouette, sitting/reading poses, and the Wendigo model are planned for later stages.
 
 ## Requirements
 
@@ -37,17 +31,16 @@ This is the first custom model pass. The final higher-detail face, refined cloth
 - Minecraft 1.20.1
 - Minecraft Forge 47.4.29
 - GeckoLib Forge 1.20.1 version 4.8.6
-- Internet connection for Gradle to download build dependencies
 
 ## Build
 
-On Windows:
+Windows:
 
 ```powershell
 .\gradlew.bat build
 ```
 
-On macOS/Linux:
+macOS/Linux:
 
 ```bash
 ./gradlew build
@@ -55,37 +48,22 @@ On macOS/Linux:
 
 The distributable JAR is created in `build/libs/`.
 
-## Run the development client
-
-Windows:
-
-```powershell
-.\gradlew.bat runClient
-```
-
-macOS/Linux:
-
-```bash
-./gradlew runClient
-```
-
 ## Test in Minecraft
 
 1. Install the HannibalAI JAR and GeckoLib 4.8.6 in the Forge 1.20.1 `mods` folder.
 2. Launch Minecraft with Forge 47.4.29.
-3. Open the Spawn Eggs creative tab and select **Hannibal Spawn Egg**.
-4. Alternatively, use:
+3. Use the Hannibal Spawn Egg or run:
 
 ```mcfunction
 /summon hannibalai:hannibal
 ```
 
-5. Right-click Hannibal to see his greeting.
+4. Right-click Hannibal to hear his greeting.
 
 ## Runtime dependency
 
-GeckoLib 4.8.6 is a required mod dependency. Players need the matching Forge build of GeckoLib installed alongside HannibalAI.
+GeckoLib 4.8.6 is required alongside HannibalAI.
 
 ## Project direction
 
-Planned next stages include more detailed facial expressions, conversation-specific poses, independent appearances near the player, home visits, per-player/per-world memory and relationship tracking, private dialogue, the therapy dimension, dinners and study scenes, and the Wendigo form.
+Planned next stages include independent appearances near the player, home visits, per-player/per-world memory and relationship tracking, private dialogue, the therapy dimension, dinners and study scenes, and the Wendigo form.
