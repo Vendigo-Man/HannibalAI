@@ -1,5 +1,6 @@
 package com.vendigoman.hannibalai.entity;
 
+import com.vendigoman.hannibalai.command.HannibalCommands;
 import com.vendigoman.hannibalai.memory.HannibalWorldData;
 import com.vendigoman.hannibalai.memory.PlayerMemory;
 import net.minecraft.network.chat.Component;

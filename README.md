@@ -9,7 +9,7 @@ A Minecraft Forge mod for Minecraft 1.20.1, inspired by NBC's *Hannibal*.
 - Java: 17
 - GeckoLib: 4.8.6
 - Mod ID: `hannibalai`
-- Mod version: `0.3.0`
+- Mod version: `0.3.1`
 
 ## Current status
 

@@ -142,7 +142,7 @@ public final class HannibalCommands {
                 .withStyle(ChatFormatting.DARK_RED));
         player.sendSystemMessage(Component.literal("Встреч: " + memory.getMeetings()));
         player.sendSystemMessage(Component.literal(
-                "Отношение: " + memory.getRelationship() + "/50 (" + relationship + ")"
+                "Отношение: " + memory.getRelationship() + " из диапазона -50…+50 (" + relationship + ")"
         ));
         player.sendSystemMessage(Component.literal(
                 "Запомненные темы: " + memory.getKnownTopicsDisplay()
