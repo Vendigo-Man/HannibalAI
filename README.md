@@ -9,19 +9,23 @@ A Minecraft Forge mod for Minecraft 1.20.1, inspired by NBC's *Hannibal*.
 - Java: 17
 - GeckoLib: 4.8.6
 - Mod ID: `hannibalai`
-- Mod version: `0.2.3`
+- Mod version: `0.2.4`
 
 ## Current status
 
-**Stage 3 — reference-skin model with vanilla player proportions.**
+**Stage 3 — exact supplied Minecraft skin texture and classic player rig.**
 
-This release uses the uploaded reference skin as the source for its 64x64 UV texture:
-- Chestnut side-swept hair, pale face, and dark burgundy eyes.
-- Midnight-navy suit, white collar and cuffs, burgundy tie, and red lapel flower.
-- Standard classic player proportions: 8x8x8 head, 8x12x4 torso, 4x12x4 arms, and 4x12x4 legs.
-- Head is attached directly to the torso. There is no separate neck bone or neck cube.
-- Standard Minecraft limb layout: no oversized or protruding foot cubes.
-- GeckoLib idle breathing, walking, and head tracking.
+This release uses the supplied 64x64 `char.png` skin file directly, including its alpha channel and second-layer details. It is not a manually recoloured approximation.
+
+The geometry uses classic player proportions:
+- Head: 8x8x8, with the vanilla head overlay.
+- Torso: 8x12x4.
+- Arms: 4x12x4.
+- Legs: 4x12x4.
+- Head attaches directly to the torso line; there is no separate neck bone or neck cube.
+- Separate vanilla-style outer layers allow skin hair, sleeves, jacket, and trouser details to show.
+
+GeckoLib idle breathing, walking, and head tracking remain enabled.
 
 ## Requirements
 
