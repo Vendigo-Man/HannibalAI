@@ -9,22 +9,25 @@ A Minecraft Forge mod for Minecraft 1.20.1, inspired by NBC's *Hannibal*.
 - Java: 17
 - GeckoLib: 4.8.6
 - Mod ID: `hannibalai`
+- Mod version: `0.2.0`
 - Main package: `com.vendigoman.hannibalai`
 
 ## Current status
 
-**Stage 2 — first in-game Hannibal entity.**
+**Stage 3 — first custom GeckoLib model and animations.**
 
 The current test implementation includes:
 - Registered peaceful Hannibal entity (`hannibalai:hannibal`).
 - Spawn egg in the vanilla Spawn Eggs creative tab.
-- Temporary humanoid renderer and a 64x64 test texture.
-- Basic wandering, looking at nearby players, and looking around.
-- A greeting when the player interacts with Hannibal.
-- Persistent entity behaviour so he does not despawn when the player moves away.
+- A custom blocky humanoid model with dark hair, face details, formal charcoal suit, white shirt, and burgundy tie.
+- A 128x128 pixel-art texture atlas.
+- GeckoLib head tracking so Hannibal can look toward nearby players.
+- Idle breathing and arm movement.
+- A walking cycle with coordinated arms and legs.
+- Basic wandering, looking around, and a greeting when interacted with.
 - English and Russian display names.
 
-The current renderer uses Minecraft's temporary humanoid model. The detailed GeckoLib model and authored animation set are planned for a later stage.
+This is the first custom model pass. The final higher-detail face, refined clothing geometry, facial expressions, sitting, reading, and Wendigo model/animations are planned for later stages.
 
 ## Requirements
 
@@ -75,7 +78,7 @@ macOS/Linux:
 /summon hannibalai:hannibal
 ```
 
-5. Right-click Hannibal to see his first greeting.
+5. Right-click Hannibal to see his greeting.
 
 ## Runtime dependency
 
@@ -83,4 +86,4 @@ GeckoLib 4.8.6 is a required mod dependency. Players need the matching Forge bui
 
 ## Project direction
 
-Planned next stages include detailed GeckoLib models and animations, independent appearances near the player, home visits, per-player/per-world memory and relationship tracking, private dialogue, the therapy dimension, dinners and study scenes, and the Wendigo form.
+Planned next stages include more detailed facial expressions, conversation-specific poses, independent appearances near the player, home visits, per-player/per-world memory and relationship tracking, private dialogue, the therapy dimension, dinners and study scenes, and the Wendigo form.
