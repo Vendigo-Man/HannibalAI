@@ -9,19 +9,19 @@ A Minecraft Forge mod for Minecraft 1.20.1, inspired by NBC's *Hannibal*.
 - Java: 17
 - GeckoLib: 4.8.6
 - Mod ID: `hannibalai`
-- Mod version: `0.2.6`
+- Mod version: `0.2.7`
 
 ## Current status
 
-**Stage 3 — hairstyle refinement and revised arm pose.**
+**Stage 3 — corrected classic player arms and shoulder pose.**
 
-- The original supplied 64x64 skin and previous Hannibal face style are retained.
-- Added a small swept front fringe using the hair pixels in the supplied skin's UV layout.
-- Head remains directly attached above the torso; there is no neck bone or neck cube.
-- Classic player proportions remain for head and torso.
-- Arms are elongated by 12% through GeckoLib scale tracks and held slightly outward in a raised resting pose.
-- Walking keeps the arms lifted and animates their swing.
-- GeckoLib idle breathing, walking, and head tracking remain enabled.
+- Uses the supplied 64x64 skin with the previous Hannibal face style.
+- Head remains directly above the torso; no neck bone or neck cube.
+- Classic player proportions: 8x8x8 head, 8x12x4 torso, 4x12x4 arms, 4x12x4 legs.
+- Both arms now begin at the same height as the shoulders and align with the torso.
+- Outer suit sleeves have a slight 0.25px shell to avoid z-fighting.
+- Removed the former 12% vertical arm scaling that made the hands hang too low.
+- Idle arms rest at a modest symmetrical outward angle; walking uses a restrained arm swing.
 
 ## Requirements
 
