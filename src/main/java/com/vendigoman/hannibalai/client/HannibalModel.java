@@ -1,24 +1,22 @@
 package com.vendigoman.hannibalai.client;
 
+import com.vendigoman.hannibalai.HannibalAI;
 import com.vendigoman.hannibalai.entity.HannibalEntity;
-import net.minecraft.client.model.HumanoidModel;
-import net.minecraft.world.entity.HumanoidArm;
-import net.minecraft.world.entity.Pose;
-import net.minecraft.client.model.geom.ModelPart;
+import net.minecraft.resources.ResourceLocation;
+import software.bernie.geckolib.model.DefaultedEntityGeoModel;
 
 /**
- * Temporary humanoid model. It uses Minecraft's standard biped animation
- * setup so walking and head tracking work while the detailed GeckoLib
- * model is being developed.
+ * GeckoLib model definition.
+ *
+ * The defaulted entity model resolves:
+ * - geo/entity/hannibal.geo.json
+ * - textures/entity/hannibal.png
+ * - animations/entity/hannibal.animation.json
+ *
+ * It also supports automatic look-at rotation for the "head" bone.
  */
-public class HannibalModel extends HumanoidModel<HannibalEntity> {
-    public HannibalModel(ModelPart root) {
-        super(root);
-    }
-
-    @Override
-    public void setupAnim(HannibalEntity entity, float limbSwing, float limbSwingAmount,
-                          float ageInTicks, float netHeadYaw, float headPitch) {
-        super.setupAnim(entity, limbSwing, limbSwingAmount, ageInTicks, netHeadYaw, headPitch);
+public class HannibalModel extends DefaultedEntityGeoModel<HannibalEntity> {
+    public HannibalModel() {
+        super(new ResourceLocation(HannibalAI.MOD_ID, "hannibal"));
     }
 }
