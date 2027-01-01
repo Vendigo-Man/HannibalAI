@@ -9,25 +9,23 @@ A Minecraft Forge mod for Minecraft 1.20.1, inspired by NBC's *Hannibal*.
 - Java: 17
 - GeckoLib: 4.8.6
 - Mod ID: `hannibalai`
-- Mod version: `0.2.2`
-- Main package: `com.vendigoman.hannibalai`
+- Mod version: `0.2.3`
 
 ## Current status
 
-**Stage 3 — reference-skin-inspired model revision.**
+**Stage 3 — reference-skin model with vanilla player proportions.**
 
-This release revises Hannibal's proportions toward the supplied Minecraft skin:
-- Symmetrical classic player proportions: 8x8 head, 8x12 torso, 4x12 arms and legs.
-- Warm pale face, chestnut side-swept hair, and large burgundy-dark eyes.
-- Midnight-navy suit, ivory collar and cuffs, burgundy tie, and a red lapel flower.
-- Standard 64x64 UV atlas layout.
-- GeckoLib idle breathing and a restrained walking cycle.
-
-The model remains a first custom pass. Fine facial details, richer hair silhouette, sitting/reading poses, and the Wendigo model are planned for later stages.
+This release uses the uploaded reference skin as the source for its 64x64 UV texture:
+- Chestnut side-swept hair, pale face, and dark burgundy eyes.
+- Midnight-navy suit, white collar and cuffs, burgundy tie, and red lapel flower.
+- Standard classic player proportions: 8x8x8 head, 8x12x4 torso, 4x12x4 arms, and 4x12x4 legs.
+- Head is attached directly to the torso. There is no separate neck bone or neck cube.
+- Standard Minecraft limb layout: no oversized or protruding foot cubes.
+- GeckoLib idle breathing, walking, and head tracking.
 
 ## Requirements
 
-- 64-bit JDK 17 for development
+- Java 17
 - Minecraft 1.20.1
 - Minecraft Forge 47.4.29
 - GeckoLib Forge 1.20.1 version 4.8.6
@@ -58,7 +56,7 @@ The distributable JAR is created in `build/libs/`.
 /summon hannibalai:hannibal
 ```
 
-4. Right-click Hannibal to hear his greeting.
+4. Right-click Hannibal to see his greeting.
 
 ## Runtime dependency
 
