@@ -1,8 +1,10 @@
 package com.vendigoman.hannibalai;
 
 import com.mojang.logging.LogUtils;
+import com.vendigoman.hannibalai.command.HannibalCommands;
 import com.vendigoman.hannibalai.registry.ModEntities;
 import com.vendigoman.hannibalai.registry.ModItems;
+import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
@@ -26,6 +28,8 @@ public final class HannibalAI {
         modEventBus.addListener(ModItems::addCreative);
         modEventBus.addListener(ModEntities::registerAttributes);
 
-        LOGGER.info("HannibalAI loaded. Entity registry and summon egg registered.");
+        MinecraftForge.EVENT_BUS.addListener(HannibalCommands::register);
+
+        LOGGER.info("HannibalAI loaded. Per-world player memory and private dialogue enabled.");
     }
 }

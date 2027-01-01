@@ -1,5 +1,7 @@
 package com.vendigoman.hannibalai.entity;
 
+import com.vendigoman.hannibalai.memory.HannibalWorldData;
+import com.vendigoman.hannibalai.memory.PlayerMemory;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -13,20 +15,19 @@ import net.minecraft.world.entity.ai.goal.LookAtPlayerGoal;
 import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
 import net.minecraft.world.entity.ai.goal.RandomStrollGoal;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.level.Level;
+import net.minecraft.ChatFormatting;
 import software.bernie.geckolib.animatable.GeoEntity;
 import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
 import software.bernie.geckolib.core.animation.AnimatableManager;
 import software.bernie.geckolib.core.animation.AnimationController;
 import software.bernie.geckolib.core.animation.RawAnimation;
-import software.bernie.geckolib.core.object.PlayState;
 import software.bernie.geckolib.util.GeckoLibUtil;
 
 /**
- * Hannibal's first custom GeckoLib entity implementation.
- *
- * The current behaviour remains peaceful and intentionally simple while
- * the model and animation rig are being established.
+ * Hannibal's GeckoLib entity implementation with per-player greeting memory.
  */
 public class HannibalEntity extends PathfinderMob implements GeoEntity {
     private static final RawAnimation IDLE_ANIMATION =
@@ -70,11 +71,46 @@ public class HannibalEntity extends PathfinderMob implements GeoEntity {
 
     @Override
     public InteractionResult mobInteract(Player player, InteractionHand hand) {
-        if (!this.level().isClientSide) {
-            player.sendSystemMessage(Component.literal(
-                    "Добрый вечер. Доктор Ганнибал Лектер. Рад нашему знакомству."
-            ));
+        if (hand != InteractionHand.MAIN_HAND) {
+            return InteractionResult.PASS;
         }
+
+        if (!this.level().isClientSide && player instanceof ServerPlayer serverPlayer
+                && this.level() instanceof ServerLevel serverLevel) {
+            HannibalWorldData worldData = HannibalWorldData.get(serverLevel.getServer());
+            PlayerMemory memory = worldData.getOrCreate(serverPlayer.getUUID());
+
+            boolean firstMeeting = memory.getMeetings() == 0;
+            long gameTime = serverLevel.getGameTime();
+
+            if (firstMeeting) {
+                serverPlayer.sendSystemMessage(Component.literal(
+                        "Добрый вечер. Доктор Ганнибал Лектер. Я психотерапевт и сотрудничаю с ФБР."
+                ).withStyle(ChatFormatting.DARK_RED));
+            } else if ("quiet".equals(memory.getLastResponse())) {
+                serverPlayer.sendSystemMessage(Component.literal(
+                        "В прошлый раз вы предпочли не продолжать беседу. Я помню и не стану настаивать."
+                ));
+            } else if (!memory.getLastTopic().isEmpty()) {
+                serverPlayer.sendSystemMessage(Component.literal(
+                        "Рад снова вас видеть. Я помню, что мы говорили о " +
+                                memory.getLastTopicDisplay() + ". Хотите продолжить?"
+                ));
+            } else {
+                serverPlayer.sendSystemMessage(Component.literal(
+                        "Рад новой встрече. Как вы поживаете?"
+                ));
+            }
+
+            memory.recordMeeting(gameTime);
+            worldData.setDirty();
+
+            serverPlayer.sendSystemMessage(Component.literal(
+                    "Что вам было бы интересно обсудить?"
+            ).withStyle(ChatFormatting.GRAY));
+            HannibalCommands.sendDialogueOptions(serverPlayer);
+        }
+
         return InteractionResult.sidedSuccess(this.level().isClientSide);
     }
 
