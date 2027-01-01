@@ -23,6 +23,7 @@ public final class HannibalAI {
         IEventBus modEventBus = FMLJavaModLoadingContext.get().getModEventBus();
         ModEntities.ENTITY_TYPES.register(modEventBus);
         ModItems.ITEMS.register(modEventBus);
+        modEventBus.addListener(ModItems::addCreative);
         modEventBus.addListener(ModEntities::registerAttributes);
 
         LOGGER.info("HannibalAI loaded. Entity registry and summon egg registered.");
