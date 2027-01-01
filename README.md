@@ -9,19 +9,18 @@ A Minecraft Forge mod for Minecraft 1.20.1, inspired by NBC's *Hannibal*.
 - Java: 17
 - GeckoLib: 4.8.6
 - Mod ID: `hannibalai`
-- Mod version: `0.2.8`
+- Mod version: `0.2.9`
 
 ## Current status
 
-**Stage 3 — corrected mirrored arm pose.**
+**Stage 3 — matching left and right sleeve texture mapping.**
 
 - Uses the supplied 64x64 skin with the previous Hannibal face style.
 - Head remains directly above the torso; no neck bone or neck cube.
 - Classic player proportions: 8x8x8 head, 8x12x4 torso, 4x12x4 arms, 4x12x4 legs.
-- Arms are aligned to shoulder height.
-- Restored the mirrored left/right idle wrist/arm angle from the earlier working 0.2.4 animation.
-- Fixed the walking cycle so both arms swing in opposite directions rather than moving together.
-- Retains the corrected sleeve geometry and restrained idle breathing.
+- Left arm base and jacket overlay now reuse the right arm's known-good checker-pattern UV regions, with horizontal mirroring for the left side.
+- Both sleeves should display the same checker-pattern fabric and cuff palette.
+- Arm shoulder alignment and mirrored idle/walking animations are retained.
 
 ## Requirements
 
