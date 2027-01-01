@@ -9,17 +9,19 @@ A Minecraft Forge mod for Minecraft 1.20.1, inspired by NBC's *Hannibal*.
 - Java: 17
 - GeckoLib: 4.8.6
 - Mod ID: `hannibalai`
-- Mod version: `0.2.0`
+- Mod version: `0.2.1`
 - Main package: `com.vendigoman.hannibalai`
 
 ## Current status
 
-**Stage 3 — first custom GeckoLib model and animations.**
+**Stage 3 — revised custom GeckoLib model and animations (0.2.1).**
 
 The current test implementation includes:
 - Registered peaceful Hannibal entity (`hannibalai:hannibal`).
 - Spawn egg in the vanilla Spawn Eggs creative tab.
-- A custom blocky humanoid model with dark hair, face details, formal charcoal suit, white shirt, and burgundy tie.
+- A custom blocky humanoid model with centered legs and aligned shoes, dark hair, face details, formal charcoal suit, white shirt, and burgundy tie.
+- Corrected UV assignments for the shirt, lapels, cuffs, tie, and buttons.
+- An opaque, revised 128x128 texture atlas to avoid transparent or mismatched material patches.
 - A 128x128 pixel-art texture atlas.
 - GeckoLib head tracking so Hannibal can look toward nearby players.
 - Idle breathing and arm movement.
