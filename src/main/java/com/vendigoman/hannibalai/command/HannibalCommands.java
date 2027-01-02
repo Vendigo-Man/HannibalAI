@@ -1,7 +1,6 @@
 package com.vendigoman.hannibalai.command;
 
 import com.mojang.brigadier.CommandDispatcher;
-import com.vendigoman.hannibalai.entity.HannibalEntity;
 import com.vendigoman.hannibalai.memory.HannibalWorldData;
 import com.vendigoman.hannibalai.memory.PlayerMemory;
 import net.minecraft.ChatFormatting;
@@ -10,11 +9,8 @@ import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.ClickEvent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.Style;
-import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraftforge.event.RegisterCommandsEvent;
-
-import java.util.List;
 
 /**
  * Private dialogue choices and the player's personal memory view.
@@ -66,21 +62,20 @@ public final class HannibalCommands {
 
     private static int reply(CommandSourceStack source, String topic) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
         ServerPlayer player = source.getPlayerOrException();
-        ServerLevel level = player.serverLevel();
+        HannibalWorldData worldData = HannibalWorldData.get(player.getServer());
+        PlayerMemory memory = worldData.getOrCreate(player.getUUID());
 
-        List<HannibalEntity> nearby = level.getEntitiesOfClass(
-                HannibalEntity.class,
-                player.getBoundingBox().inflate(12.0D)
-        );
-        if (nearby.isEmpty()) {
+        if (!memory.isDialoguePending()) {
             player.sendSystemMessage(Component.literal(
-                    "Доктора Лектера сейчас нет поблизости."
+                    "Сейчас у нас нет незавершённой беседы. Сначала поговорите со мной."
             ).withStyle(ChatFormatting.GRAY));
             return 0;
         }
 
-        HannibalWorldData worldData = HannibalWorldData.get(player.getServer());
-        PlayerMemory memory = worldData.getOrCreate(player.getUUID());
+        // A pending response belongs to the player, not to the entity's current
+        // distance. This prevents the conversation becoming stuck if the
+        // player steps away or changes dimension before clicking an option.
+        memory.completeDialogue();
 
         if ("quiet".equals(topic)) {
             memory.recordQuietResponse();
@@ -118,7 +113,9 @@ public final class HannibalCommands {
             ).withStyle(ChatFormatting.GRAY));
         }
 
-        sendDialogueOptions(player);
+        // The player has answered. A new dialogue is opened only by the next
+        // interaction with Hannibal; clicking an old chat option cannot start
+        // another conversation.
         return 1;
     }
 

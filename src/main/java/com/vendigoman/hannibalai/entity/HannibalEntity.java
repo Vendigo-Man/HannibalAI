@@ -14,7 +14,6 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.FloatGoal;
 import net.minecraft.world.entity.ai.goal.LookAtPlayerGoal;
 import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
-import net.minecraft.world.entity.ai.goal.RandomStrollGoal;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -28,7 +27,10 @@ import software.bernie.geckolib.core.animation.RawAnimation;
 import software.bernie.geckolib.util.GeckoLibUtil;
 
 /**
- * Hannibal's GeckoLib entity implementation with per-player greeting memory.
+ * Hannibal's GeckoLib entity implementation.
+ *
+ * He remains in place instead of wandering away, watches nearby players,
+ * and allows only one unfinished dialogue per player.
  */
 public class HannibalEntity extends PathfinderMob implements GeoEntity {
     private static final RawAnimation IDLE_ANIMATION =
@@ -53,9 +55,10 @@ public class HannibalEntity extends PathfinderMob implements GeoEntity {
     @Override
     protected void registerGoals() {
         this.goalSelector.addGoal(0, new FloatGoal(this));
-        this.goalSelector.addGoal(2, new LookAtPlayerGoal(this, Player.class, 12.0F));
-        this.goalSelector.addGoal(3, new RandomStrollGoal(this, 0.8D));
-        this.goalSelector.addGoal(4, new RandomLookAroundGoal(this));
+        this.goalSelector.addGoal(2, new LookAtPlayerGoal(this, Player.class, 16.0F));
+        // Hannibal deliberately has no RandomStrollGoal: he should not wander
+        // away while the player is trying to talk to him.
+        this.goalSelector.addGoal(3, new RandomLookAroundGoal(this));
     }
 
     @Override
@@ -78,8 +81,19 @@ public class HannibalEntity extends PathfinderMob implements GeoEntity {
 
         if (!this.level().isClientSide && player instanceof ServerPlayer serverPlayer
                 && this.level() instanceof ServerLevel serverLevel) {
+            // Stop any residual pathing before beginning or resuming a conversation.
+            this.getNavigation().stop();
+
             HannibalWorldData worldData = HannibalWorldData.get(serverLevel.getServer());
             PlayerMemory memory = worldData.getOrCreate(serverPlayer.getUUID());
+
+            if (memory.isDialoguePending()) {
+                serverPlayer.sendSystemMessage(Component.literal(
+                        "Мы ещё не обсудили предыдущую тему. Я всё ещё жду вашего ответа."
+                ).withStyle(ChatFormatting.DARK_RED));
+                HannibalCommands.sendDialogueOptions(serverPlayer);
+                return InteractionResult.CONSUME;
+            }
 
             boolean firstMeeting = memory.getMeetings() == 0;
             long gameTime = serverLevel.getGameTime();
@@ -104,6 +118,7 @@ public class HannibalEntity extends PathfinderMob implements GeoEntity {
             }
 
             memory.recordMeeting(gameTime);
+            memory.beginDialogue();
             worldData.setDirty();
 
             serverPlayer.sendSystemMessage(Component.literal(

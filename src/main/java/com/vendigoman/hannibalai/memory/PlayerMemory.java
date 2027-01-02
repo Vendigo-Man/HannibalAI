@@ -17,6 +17,7 @@ public final class PlayerMemory {
     private long lastMeetingGameTime = -1L;
     private String lastTopic = "";
     private String lastResponse = "";
+    private boolean dialoguePending = false;
     private final Set<String> knownTopics = new LinkedHashSet<>();
 
     public int getRelationship() {
@@ -41,6 +42,18 @@ public final class PlayerMemory {
 
     public String getLastResponse() {
         return lastResponse;
+    }
+
+    public boolean isDialoguePending() {
+        return dialoguePending;
+    }
+
+    public void beginDialogue() {
+        dialoguePending = true;
+    }
+
+    public void completeDialogue() {
+        dialoguePending = false;
     }
 
     public Set<String> getKnownTopics() {
@@ -109,6 +122,7 @@ public final class PlayerMemory {
         tag.putLong("LastMeetingGameTime", lastMeetingGameTime);
         tag.putString("LastTopic", lastTopic);
         tag.putString("LastResponse", lastResponse);
+        tag.putBoolean("DialoguePending", dialoguePending);
 
         ListTag topics = new ListTag();
         for (String topic : knownTopics) {
@@ -126,6 +140,7 @@ public final class PlayerMemory {
         memory.lastMeetingGameTime = tag.getLong("LastMeetingGameTime");
         memory.lastTopic = tag.getString("LastTopic");
         memory.lastResponse = tag.getString("LastResponse");
+        memory.dialoguePending = tag.getBoolean("DialoguePending");
 
         ListTag topics = tag.getList("KnownTopics", Tag.TAG_STRING);
         for (int i = 0; i < topics.size(); i++) {
